@@ -35,6 +35,13 @@
             --color-milch: #e3f2fd;   --text-milch: #1565c0;
             --color-fleisch: #ffebee; --text-fleisch: #c62828;
             --color-tk: #e0f7fa;      --text-tk: #006064;
+            --color-getraenke: #e1f5fe; --text-getraenke: #0288d1;
+            --color-haustier: #f3e5f5; --text-haustier: #7b1fa2;
+            --color-backwaren: #fffde7; --text-backwaren: #fbc02d;
+            --color-dosen: #f5f5f5;    --text-dosen: #616161;
+            --color-alkohol: #fbe9e7;  --text-alkohol: #d84315;
+            --color-hygiene: #e0f2f1;  --text-hygiene: #00897b;
+            --color-snacks: #fce4ec;   --text-snacks: #d81b60;
             --color-sonstiges: #f3e5f5; --text-sonstiges: #7b1fa2;
         }
 
@@ -143,12 +150,20 @@
             cursor: pointer;
         }
 
+        /* Dynamische Kategorien Farben */
         .cat-gemuese { background-color: var(--color-gemuese); color: var(--text-gemuese); }
         .cat-obst { background-color: var(--color-obst); color: var(--text-obst); }
         .cat-brot { background-color: var(--color-brot); color: var(--text-brot); }
         .cat-milch { background-color: var(--color-milch); color: var(--text-milch); }
         .cat-fleisch { background-color: var(--color-fleisch); color: var(--text-fleisch); }
         .cat-tk { background-color: var(--color-tk); color: var(--text-tk); }
+        .cat-getraenke { background-color: var(--color-getraenke); color: var(--text-getraenke); }
+        .cat-haustier { background-color: var(--color-haustier); color: var(--text-haustier); }
+        .cat-backwaren { background-color: var(--color-backwaren); color: var(--text-backwaren); }
+        .cat-dosen { background-color: var(--color-dosen); color: var(--text-dosen); }
+        .cat-alkohol { background-color: var(--color-alkohol); color: var(--text-alkohol); }
+        .cat-hygiene { background-color: var(--color-hygiene); color: var(--text-hygiene); }
+        .cat-snacks { background-color: var(--color-snacks); color: var(--text-snacks); }
         .cat-sonstiges { background-color: var(--color-sonstiges); color: var(--text-sonstiges); }
 
         .archived {
@@ -214,9 +229,16 @@
                 <option value="gemuese">🥦 Gemüse</option>
                 <option value="obst">🍎 Obst</option>
                 <option value="brot">🍞 Brot</option>
+                <option value="backwaren">🥐 Backwaren</option>
                 <option value="milch">🥛 Milch/Kühl</option>
                 <option value="fleisch">🥩 Fleisch/Wurst</option>
                 <option value="tk">❄️ Tiefgekühlt</option>
+                <option value="getraenke">🥤 Getränke</option>
+                <option value="alkohol">🍷 Alkohol</option>
+                <option value="haustier">🐾 Haustier</option>
+                <option value="dosen">🥫 Dosen</option>
+                <option value="hygiene">🧼 Hygiene</option>
+                <option value="snacks">🍫 Snacks/Süß</option>
                 <option value="sonstiges">📦 Sonstiges</option>
             </select>
             <input type="text" id="prod-unit" placeholder="Menge (z.B. 500g)">
@@ -240,9 +262,16 @@
             <option value="gemuese">🥦 Gemüse</option>
             <option value="obst">🍎 Obst</option>
             <option value="brot">🍞 Brot</option>
+            <option value="backwaren">🥐 Backwaren</option>
             <option value="milch">🥛 Milch/Kühl</option>
             <option value="fleisch">🥩 Fleisch/Wurst</option>
             <option value="tk">❄️ Tiefgekühlt</option>
+            <option value="getraenke">🥤 Getränke</option>
+            <option value="alkohol">🍷 Alkohol</option>
+            <option value="haustier">🐾 Haustier</option>
+            <option value="dosen">🥫 Dosen</option>
+            <option value="hygiene">🧼 Hygiene</option>
+            <option value="snacks">🍫 Snacks/Süß</option>
             <option value="sonstiges">📦 Sonstiges</option>
         </select>
         <input type="text" id="edit-unit" placeholder="Menge">
@@ -256,17 +285,26 @@
 </div>
 
 <script>
+    // Massiv erweitertes Keyword Mapping
     const categoryKeywords = {
-        gemuese: ['gurke', 'tomate', 'salat', 'karotte', 'zwiebel', 'paprika', 'brokkoli', 'spinat', 'knoblauch'],
-        obst: ['apfel', 'banane', 'traube', 'beere', 'zitrone', 'orange', 'mango', 'kiwi', 'birne'],
-        brot: ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'mehl'],
-        milch: ['milch', 'käse', 'joghurt', 'butter', 'quark', 'sahne', 'ei'],
-        fleisch: ['hack', 'steaks', 'wurst', 'schinken', 'hähnchen', 'rind', 'schwein', 'lachs', 'forelle'],
-        tk: ['tiefkühl', 'tk', 'pizza', 'eis', 'frozen'],
+        gemuese: ['gurke', 'tomate', 'salat', 'karotte', 'zwiebel', 'paprika', 'brokkoli', 'spinat', 'knoblauch', 'möhre', 'lauch', 'pilze', 'kohl'],
+        obst: ['apfel', 'banane', 'traube', 'beere', 'zitrone', 'orange', 'mango', 'kiwi', 'birne', 'melone', 'pfirsich', 'kirsche'],
+        brot: ['brot', 'toast', 'baguette', 'vollkorn', ' Roggen'],
+        backwaren: ['brötchen', 'croissant', 'kuchen', 'plunder', 'donuts', 'muffin', 'ciabatta'],
+        milch: ['milch', 'käse', 'joghurt', 'butter', 'quark', 'sahne', 'ei', 'mozarella', 'ricotta', 'camembert'],
+        fleisch: ['hack', 'steaks', 'wurst', 'schinken', 'hähnchen', 'rind', 'schwein', 'lachs', 'forelle', 'puten', 'salami'],
+        tk: ['tiefkühl', 'tk', 'pizza', 'eis', 'frozen', 'erbse', 'TK-Gemüse'],
+        getraenke: ['wasser', 'saft', 'cola', 'limo', 'tee', 'kaffee', 'sprudel', 'energy', 'milchshake'],
+        alkohol: ['wein', 'bier', 'champagner', 'sekt', 'rum', 'gin', 'whisky', 'vodka', 'prosecco'],
+        haustier: ['hund', 'katze', 'futter', 'leckerli', 'streu', 'katzen', 'hunden', 'aquarium', 'vogel'],
+        dosen: ['dose', 'konserve', 'thunfisch', 'mais', 'tomatenmark', 'ravioli', 'bohnen'],
+        hygiene: ['seife', 'shampoo', 'zahnpasta', 'deo', 'papier', 'tücher', 'rasier', 'duschel', 'wattestäbchen'],
+        snacks: ['chip', 'schokolade', 'gummibärchen', 'nuss', 'cracker', 'rinde', 'bonbon', 'kekse', 'pringles'],
     };
 
     const categoryIcons = {
-        gemuese: '🥦', obst: '🍎', brot: '🍞', milch: '🥛', fleisch: '🥩', tk: '❄️', sonstiges: '📦'
+        gemuese: '🥦', obst: '🍎', brot: '🍞', backwaren: '🥐', milch: '🥛', fleisch: '🥩', tk: '❄️', 
+        getraenke: '🥤', alkohol: '🍷', haustier: '🐾', dosen: '🥫', hygiene: '🧼', snacks: '🍫', sonstiges: '📦'
     };
 
     let lists = JSON.parse(localStorage.getItem('shoppingLists')) || [];
