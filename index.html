@@ -1,0 +1,452 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meine Einkaufslisten</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --primary-text: #333;
+            --secondary-text: #666;
+            --accent-color: #007bff;
+            --border-color: #ddd;
+            
+            /* Kategorie Farben */
+            --color-gemuese: #e8f5e9; --text-gemuese: #2e7d32;
+            --color-obst: #fff3e0;    --text-obst: #ef6c00;
+            --color-brot: #efebe9;    --text-brot: #5d4037;
+            --color-milch: #e3f2fd;   --text-milch: #1565c0;
+            --color-fleisch: #ffebee; --text-fleisch: #c62828;
+            --color-tk: #e0f7fa;      --text-tk: #006064;
+            --color-sonstiges: #f3e5f5; --text-sonstiges: #7b1fa2;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1, h2 { text-align: center; color: var(--primary-text); }
+
+        .list-manager {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary { background-color: var(--accent-color); color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+        .btn-danger { background-color: #dc3545; color: white; }
+
+        .list-card {
+            background: var(--card-bg);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-name-text {
+            flex-grow: 1;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .hidden { display: none !important; }
+        
+        .product-input-area {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .product-input-area input[type="text"] { grid-column: span 2; }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .product-info {
+            flex-grow: 1;
+            margin: 0 12px;
+            cursor: pointer;
+        }
+
+        .product-name { font-weight: bold; font-size: 16px; }
+        .product-details { font-size: 12px; color: var(--secondary-text); }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .cat-gemuese { background-color: var(--color-gemuese); color: var(--text-gemuese); }
+        .cat-obst { background-color: var(--color-obst); color: var(--text-obst); }
+        .cat-brot { background-color: var(--color-brot); color: var(--text-brot); }
+        .cat-milch { background-color: var(--color-milch); color: var(--text-milch); }
+        .cat-fleisch { background-color: var(--color-fleisch); color: var(--text-fleisch); }
+        .cat-tk { background-color: var(--color-tk); color: var(--text-tk); }
+        .cat-sonstiges { background-color: var(--color-sonstiges); color: var(--text-sonstiges); }
+
+        .archived {
+            opacity: 0.6;
+            text-decoration: line-through;
+            background-color: #eee !important;
+            color: #888 !important;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #999;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        #edit-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .modal-content input, .modal-content select { grid-column: span 2; }
+        .modal-actions { grid-column: span 2; display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="screen-home">
+        <h1>🛒 Meine Listen</h1>
+        <div class="list-manager">
+            <input type="text" id="new-list-name" placeholder="Listenname...">
+            <button class="btn btn-primary" onclick="createList()">+</button>
+        </div>
+        <div id="lists-container"></div>
+    </div>
+
+    <div id="screen-list" class="hidden">
+        <div style="display:flex; align-items:center; margin-bottom:20px;">
+            <button class="btn btn-secondary" onclick="showHome()">←</button>
+            <h2 id="current-list-title" style="margin-left:15px; flex-grow:1;">Liste</h2>
+        </div>
+
+        <div class="product-input-area">
+            <input type="text" id="prod-name" placeholder="Was kaufen?" oninput="autoSuggestCategory()">
+            <select id="prod-cat">
+                <option value="gemuese">🥦 Gemüse</option>
+                <option value="obst">🍎 Obst</option>
+                <option value="brot">🍞 Brot</option>
+                <option value="milch">🥛 Milch/Kühl</option>
+                <option value="fleisch">🥩 Fleisch/Wurst</option>
+                <option value="tk">❄️ Tiefgekühlt</option>
+                <option value="sonstiges">📦 Sonstiges</option>
+            </select>
+            <input type="text" id="prod-unit" placeholder="Menge (z.B. 500g)">
+            <input type="text" id="prod-info" placeholder="Info (optional)" style="grid-column: span 2;">
+            <button class="btn btn-primary" onclick="addProduct()" style="grid-column: span 2;">Hinzufügen</button>
+        </div>
+
+        <div class="section-title">Offen</div>
+        <div id="active-products"></div>
+
+        <div class="section-title">Archiv (Zuletzt gekauft)</div>
+        <div id="archived-products"></div>
+    </div>
+</div>
+
+<div id="edit-modal" class="hidden">
+    <div class="modal-content">
+        <h3 style="grid-column: span 2; margin-top: 0;">Produkt bearbeiten</h3>
+        <input type="text" id="edit-name" placeholder="Produktname">
+        <select id="edit-cat">
+            <option value="gemuese">🥦 Gemüse</option>
+            <option value="obst">🍎 Obst</option>
+            <option value="brot">🍞 Brot</option>
+            <option value="milch">🥛 Milch/Kühl</option>
+            <option value="fleisch">🥩 Fleisch/Wurst</option>
+            <option value="tk">❄️ Tiefgekühlt</option>
+            <option value="sonstiges">📦 Sonstiges</option>
+        </select>
+        <input type="text" id="edit-unit" placeholder="Menge">
+        <input type="text" id="edit-info" placeholder="Info">
+        <div class="modal-actions">
+            <button class="btn btn-danger" id="btn-delete-prod">Löschen</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Abbrechen</button>
+            <button class="btn btn-primary" id="btn-save-prod">Speichern</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const categoryKeywords = {
+        gemuese: ['gurke', 'tomate', 'salat', 'karotte', 'zwiebel', 'paprika', 'brokkoli', 'spinat', 'knoblauch'],
+        obst: ['apfel', 'banane', 'traube', 'beere', 'zitrone', 'orange', 'mango', 'kiwi', 'birne'],
+        brot: ['brot', 'brötchen', 'toast', 'baguette', 'croissant', 'mehl'],
+        milch: ['milch', 'käse', 'joghurt', 'butter', 'quark', 'sahne', 'ei'],
+        fleisch: ['hack', 'steaks', 'wurst', 'schinken', 'hähnchen', 'rind', 'schwein', 'lachs', 'forelle'],
+        tk: ['tiefkühl', 'tk', 'pizza', 'eis', 'frozen'],
+    };
+
+    const categoryIcons = {
+        gemuese: '🥦', obst: '🍎', brot: '🍞', milch: '🥛', fleisch: '🥩', tk: '❄️', sonstiges: '📦'
+    };
+
+    let lists = JSON.parse(localStorage.getItem('shoppingLists')) || [];
+    let currentListIndex = null;
+    let editingProductId = null;
+
+    function save() {
+        localStorage.setItem('shoppingLists', JSON.stringify(lists));
+        renderHome();
+        if(currentListIndex !== null) renderProducts();
+    }
+
+    function autoSuggestCategory() {
+        const name = document.getElementById('prod-name').value.toLowerCase();
+        const catSelect = document.getElementById('prod-cat');
+        for (const [cat, keywords] of Object.entries(categoryKeywords)) {
+            if (keywords.some(keyword => name.includes(keyword))) {
+                catSelect.value = cat;
+                return;
+            }
+        }
+    }
+
+    function createList() {
+        const name = document.getElementById('new-list-name').value;
+        if (!name) return;
+        lists.push({ name: name, products: [] });
+        document.getElementById('new-list-name').value = '';
+        save();
+    }
+
+    function renameList(index) {
+        const oldName = lists[index].name;
+        const newName = prompt("Listenname ändern:", oldName);
+        if (newName !== null && newName.trim() !== "") {
+            lists[index].name = newName.trim();
+            save();
+        }
+    }
+
+    function renderHome() {
+        const container = document.getElementById('lists-container');
+        container.innerHTML = '';
+        lists.forEach((list, index) => {
+            container.innerHTML += `
+                <div class="list-card">
+                    <div class="list-name-text" onclick="openList(${index})" style="display:flex; align-items:center;">
+                        <span style="margin-right:10px; opacity:0.5;">📁</span>
+                        <span onclick="event.stopPropagation(); renameList(${index})" style="text-decoration:underline; cursor:pointer;">${list.name}</span>
+                    </div>
+                    <button class="btn" style="background:none; color:red;" onclick="deleteList(event, ${index})">🗑️</button>
+                </div>`;
+        });
+    }
+
+    function deleteList(e, index) {
+        e.stopPropagation();
+        if(confirm('Liste wirklich löschen?')) {
+            lists.splice(index, 1);
+            save();
+        }
+    }
+
+    function openList(index) {
+        currentListIndex = index;
+        document.getElementById('current-list-title').innerText = lists[index].name;
+        document.getElementById('screen-home').classList.add('hidden');
+        document.getElementById('screen-list').classList.remove('hidden');
+        renderProducts();
+    }
+
+    function showHome() {
+        currentListIndex = null;
+        document.getElementById('screen-home').classList.remove('hidden');
+        document.getElementById('screen-list').classList.add('hidden');
+        renderHome();
+    }
+
+    function addProduct() {
+        const name = document.getElementById('prod-name').value;
+        const cat = document.getElementById('prod-cat').value;
+        const unit = document.getElementById('prod-unit').value;
+        const info = document.getElementById('prod-info').value;
+
+        if (!name) return;
+
+        lists[currentListIndex].products.push({
+            id: Date.now(),
+            name, cat, unit, info,
+            bought: false,
+            boughtAt: 0
+        });
+
+        document.getElementById('prod-name').value = '';
+        document.getElementById('prod-unit').value = '';
+        document.getElementById('prod-info').value = '';
+        save();
+    }
+
+    function toggleProduct(id) {
+        const prod = lists[currentListIndex].products.find(p => p.id === id);
+        prod.bought = !prod.bought;
+        prod.boughtAt = prod.bought ? Date.now() : 0;
+        save();
+    }
+
+    function openEditModal(id) {
+        editingProductId = id;
+        const prod = lists[currentListIndex].products.find(p => p.id === id);
+        document.getElementById('edit-name').value = prod.name;
+        document.getElementById('edit-cat').value = prod.cat;
+        document.getElementById('edit-unit').value = prod.unit;
+        document.getElementById('edit-info').value = prod.info;
+        document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('edit-modal').classList.add('hidden');
+        editingProductId = null;
+    }
+
+    document.getElementById('btn-save-prod').onclick = function() {
+        const prod = lists[currentListIndex].products.find(p => p.id === editingProductId);
+        prod.name = document.getElementById('edit-name').value;
+        prod.cat = document.getElementById('edit-cat').value;
+        prod.unit = document.getElementById('edit-unit').value;
+        prod.info = document.getElementById('edit-info').value;
+        closeModal();
+        save();
+    };
+
+    document.getElementById('btn-delete-prod').onclick = function() {
+        if(confirm('Produkt löschen?')) {
+            lists[currentListIndex].products = lists[currentListIndex].products.filter(p => p.id !== editingProductId);
+            closeModal();
+            save();
+        }
+    };
+
+    function renderProducts() {
+        const activeCont = document.getElementById('active-products');
+        const archCont = document.getElementById('archived-products');
+        activeCont.innerHTML = '';
+        archCont.innerHTML = '';
+
+        const prods = lists[currentListIndex].products;
+        
+        prods.filter(p => !p.bought).forEach(p => {
+            activeCont.innerHTML += createProductHTML(p);
+        });
+
+        prods.filter(p => p.bought)
+             .sort((a, b) => b.boughtAt - a.boughtAt)
+             .forEach(p => {
+                archCont.innerHTML += createProductHTML(p);
+             });
+    }
+
+    function createProductHTML(p) {
+        const icon = categoryIcons[p.cat] || '📦';
+        return `
+            <div class="product-item cat-${p.cat} ${p.bought ? 'archived' : ''}">
+                <input type="checkbox" class="checkbox" ${p.bought ? 'checked' : ''} onchange="toggleProduct(${p.id})">
+                <div class="product-info" onclick="openEditModal(${p.id})">
+                    <div class="product-name">${icon} ${p.name} ${p.unit ? '('+p.unit+')' : ''}</div>
+                    <div class="product-details">${p.info || ''}</div>
+                </div>
+                <span style="font-size:16px; opacity:0.5; cursor:pointer;" onclick="openEditModal(${p.id})">✎</span>
+            </div>`;
+    }
+
+    renderHome();
+</script>
+
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
